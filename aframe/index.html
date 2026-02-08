@@ -8,6 +8,40 @@
     <script src="js/aframe-pointcloud-component.js"></script>
   </head>
   <body>
+    
+<div id="panel">
+  <h3>Controls</h3>
+
+  <div class="row">
+    <button onclick="rotY(-0.25)">Rot ⟲</button>
+    <button onclick="rotY(0.25)">Rot ⟳</button>
+  </div>
+
+  <div class="row">
+    <button onclick="moveX(-0.25)">Left</button>
+    <button onclick="moveX(0.25)">Right</button>
+  </div>
+
+  <div class="row">
+    <button onclick="moveZ(0.5)">Forward</button>
+    <button onclick="moveZ(-0.5)">Back</button>
+  </div>
+
+  <div class="row">
+    <button onclick="zoom(1.15)">Zoom +</button>
+    <button onclick="zoom(0.87)">Zoom -</button>
+  </div>
+
+  <div class="row">
+    <button onclick="toggleTarget()">Toggle</button>
+    <button onclick="resetTarget()">Reset</button>
+  </div>
+
+  <label for="ptsize">Point size</label>
+  <input id="ptsize" type="range" min="0.005" max="0.2" step="0.005" value="0.05"
+         oninput="setPointSize(this.value)">
+</div>
+
     <a-scene>
       <a-assets>
         <img id="groundTexture" src="assets/floor.jpg">
@@ -19,8 +53,7 @@
       <a-light type="point" intensity="2" position="2 4 4"></a-light>
       <a-sky radius="50" src="#skyTexture"></a-sky>
       <a-entity laser-controls line="color: red; opacity: 0.75"></a-entity>
-      
-
+  
       <a-pointcloud
   position="0 1.6 -2"
   rotation="0 0 0"
@@ -28,7 +61,6 @@
   src="url(sculpt.ply)"
   size="0.05">
 </a-pointcloud>
-
-    </a-scene>
+    </a-scene> 
   </body>
 </html>
