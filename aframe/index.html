@@ -65,9 +65,7 @@
     <button onclick="resetTarget()">Reset</button>
   </div>
 
-  <label for="ptsize">Point size</label>
-  <input id="ptsize" type="range" min="0.005" max="0.2" step="0.005" value="0.05"
-         oninput="setPointSize(this.value)">
+  
 </div>
 
     <a-scene>
@@ -83,6 +81,7 @@
       <a-entity laser-controls line="color: red; opacity: 0.75"></a-entity>
   
       <a-pointcloud
+      id = "target"
   position="0 1.6 -2"
   rotation="0 0 0"
   scale="1 1 1"
@@ -90,5 +89,44 @@
   size="0.05">
 </a-pointcloud>
     </a-scene> 
+
+    <script>
+
+  function targetEl() {
+    return document.querySelector('#target');
+  }
+
+  function targetObj() {
+    return targetEl().object3D;
+  }
+
+  const DEFAULT = {
+    position: { x: 0, y: 1.6, z: -5 },
+    rotation: { x: 0, y: 0, z: 0 },
+    scale: 1,
+    visible: true,
+    size: 0.05
+  };
+
+  function rotY(delta) { targetObj().rotation.y += delta; }
+  function moveZ(delta) { targetObj().position.z += delta; }
+  function moveX(delta) { targetObj().position.x += delta; }
+  function zoom(factor) { targetObj().scale.multiplyScalar(factor); }
+
+  function toggleTarget() {
+    const el = targetEl();
+    el.setAttribute('visible', !el.getAttribute('visible'));
+  }
+
+  function resetTarget() {
+    const obj = targetObj();
+    obj.position.set(DEFAULT.position.x, DEFAULT.position.y, DEFAULT.position.z);
+    obj.rotation.set(DEFAULT.rotation.x, DEFAULT.rotation.y, DEFAULT.rotation.z);
+    obj.scale.setScalar(DEFAULT.scale);
+    targetEl().setAttribute('visible', DEFAULT.visible);
+    setPointSize(DEFAULT.size);
+    document.getElementById('ptsize').value = String(DEFAULT.size);
+  }
+</script>
   </body>
 </html>
